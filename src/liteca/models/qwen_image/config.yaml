@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Mian-Heng Shan
+# SPDX-License-Identifier: Apache-2.0
+
+# Qwen-Image-2512, Taylor FE5/N6/O2, one correction direction.
+forecast: taylor
+warmup_steps: 5
+refresh_interval: 6
+max_order: 2
+gate_rank: 1
+rank_scope: global
+correction: ttc

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Mian-Heng Shan
+# SPDX-License-Identifier: Apache-2.0
+
+cff-version: 1.2.0
+message: "If you find LiteCa is useful in your research or applications, please consider giving us a star ⭐ and citing it by the following BibTeX entry."
+title: "LiteCa"
+type: software
+version: "0.0.1"
+license: Apache-2.0
+authors:
+  - given-names: Mian-Heng
+    family-names: Shan
+    website: "https://samynhn.github.io/"
+preferred-citation:
+  type: unpublished
+  title: "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration"
+  authors:
+    - given-names: Mian-Heng
+      family-names: Shan
+    - given-names: Cheng-De
+      family-names: Fan
+    - given-names: Cheng-Yu
+      family-names: Yang
+    - given-names: Cheng-Kuan
+      family-names: Lin
+    - given-names: Yu-Chee
+      family-names: Tseng
+    - given-names: Yu-Lun
+      family-names: Liu
+  year: 2026
+  notes: "Under review"

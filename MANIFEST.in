@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Mian-Heng Shan
+# SPDX-License-Identifier: Apache-2.0
+
+recursive-include integrations *.py *.toml *.patch LICENSE NOTICE
+include CITATION.cff inference.py run.py run_batch.py
+include assets/figure-3-architecture.png

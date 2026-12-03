@@ -1,0 +1,60 @@
+diff --git a/src/diffusers/models/cache_utils.py b/src/diffusers/models/cache_utils.py
+index 886ab60..cea2009 100644
+--- a/src/diffusers/models/cache_utils.py
++++ b/src/diffusers/models/cache_utils.py
+@@ -13,10 +13,28 @@
+ # limitations under the License.
+ 
+ from contextlib import contextmanager
++from dataclasses import dataclass
++from typing import TYPE_CHECKING
+ 
+ from ..utils.logging import get_logger
+ 
+ 
++if TYPE_CHECKING:
++    from liteca.config import LiteCaConfig
++    from liteca.schedules import CacheSchedule
++
++    from ..schedulers import FlowMatchEulerDiscreteScheduler
++
++
++@dataclass(frozen=True)
++class LiteCaCacheConfig:
++    """Enable the optional LiteCa package on FLUX.1 with its pipeline scheduler."""
++
++    scheduler: "FlowMatchEulerDiscreteScheduler"
++    config: "LiteCaConfig | None" = None
++    schedule: "CacheSchedule | None" = None
++
++
+ logger = get_logger(__name__)  # pylint: disable=invalid-name
+ 
+ 
+@@ -91,7 +109,13 @@ class CacheMixin:
+                 f"Caching has already been enabled with {type(self._cache_config)}. To apply a new caching technique, please disable the existing one first."
+             )
+ 
+-        if isinstance(config, FasterCacheConfig):
++        if isinstance(config, LiteCaCacheConfig):
++            from liteca.backends.diffusers_cache import install_liteca_cache
++
++            self._liteca_cache_handle = install_liteca_cache(
++                self, config.scheduler, config.config, schedule=config.schedule
++            )
++        elif isinstance(config, FasterCacheConfig):
+             apply_faster_cache(self, config)
+         elif isinstance(config, FirstBlockCacheConfig):
+             apply_first_block_cache(self, config)
+@@ -144,7 +168,10 @@ class CacheMixin:
+             return
+ 
+         registry = HookRegistry.check_if_exists_or_initialize(self)
+-        if isinstance(self._cache_config, FasterCacheConfig):
++        if isinstance(self._cache_config, LiteCaCacheConfig):
++            self._liteca_cache_handle.close()
++            del self._liteca_cache_handle
++        elif isinstance(self._cache_config, FasterCacheConfig):
+             registry.remove_hook(_FASTER_CACHE_DENOISER_HOOK, recurse=True)
+             registry.remove_hook(_FASTER_CACHE_BLOCK_HOOK, recurse=True)
+         elif isinstance(self._cache_config, FirstBlockCacheConfig):

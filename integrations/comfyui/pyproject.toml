@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Mian-Heng Shan
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "liteca"
+version = "0.0.1"
+description = "LiteCa feature caching for native ComfyUI FLUX.1 with Euler"
+requires-python = ">=3.10"
+authors = [{ name = "Mian-Heng Shan" }]
+license = { file = "LICENSE" }
+dependencies = ["liteca==0.0.1"]
+
+[project.urls]
+Repository = "https://github.com/samynhn/LiteCa"
+
+[tool.comfy]
+DisplayName = "LiteCa"
