@@ -6,16 +6,16 @@ SPDX-License-Identifier: Apache-2.0
 <h1 align="center">LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</h1>
 
 <p align="center">
-  <a href="https://samynhn.github.io/">Mian-Heng Shan</a><sup>1</sup> ·
-  <a href="https://cdfan0627.github.io/">Cheng-De Fan</a><sup>1,*</sup> ·
-  Cheng-Yu Yang<sup>1,*</sup><br>
-  <a href="https://scholar.google.com/citations?user=hDmmBGwAAAAJ">Cheng-Kuan Lin</a><sup>1</sup> ·
-  <a href="https://scholar.google.com/citations?user=BvZeOPIAAAAJ">Yu-Chee Tseng</a><sup>1</sup> ·
-  <a href="https://yulunalexliu.github.io/">Yu-Lun Liu</a><sup>1</sup>
+  <a href="https://samynhn.github.io/">Mian-Heng Shan</a>·
+  <a href="https://cdfan0627.github.io/">Cheng-De Fan</a><sup>*</sup> ·
+  Cheng-Yu Yang<sup>*</sup><br>
+  <a href="https://scholar.google.com/citations?user=hDmmBGwAAAAJ">Cheng-Kuan Lin</a>·
+  <a href="https://scholar.google.com/citations?user=BvZeOPIAAAAJ">Yu-Chee Tseng</a>·
+  <a href="https://yulunalexliu.github.io/">Yu-Lun Liu</a>
 </p>
 
 <p align="center">
-  <sup>1</sup> National Yang Ming Chiao Tung University<br>
+  National Yang Ming Chiao Tung University<br>
   <sup>*</sup> Equal contribution
 </p>
 
