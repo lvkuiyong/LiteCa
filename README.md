@@ -20,10 +20,10 @@ SPDX-License-Identifier: Apache-2.0
 </p>
 
 <p align="center">
-  <a href="./">
+  <a href="https://huggingface.co/papers/2612.06318">
     <img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E" alt="Hugging Face Papers">
   </a>
-  <a href="https://arxiv.org/pdf/2612.06318">
+  <a href="https://arxiv.org/abs/2612.06318">
     <img src="https://img.shields.io/badge/arXiv-Paper-B31B1B" alt="arXiv paper">
   </a>
   <a href="LICENSE">
