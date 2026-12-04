@@ -23,7 +23,7 @@ SPDX-License-Identifier: Apache-2.0
   <a href="./">
     <img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E" alt="Hugging Face Papers">
   </a>
-  <a href="./">
+  <a href="https://arxiv.org/pdf/2612.06318">
     <img src="https://img.shields.io/badge/arXiv-Paper-B31B1B" alt="arXiv paper">
   </a>
   <a href="LICENSE">
@@ -216,6 +216,7 @@ If you find LiteCa is useful in your research or applications, please consider g
   author    = {Mian-Heng Shan and Cheng-De Fan and Cheng-Yu Yang
                and Cheng-Kuan Lin and Yu-Chee Tseng and Yu-Lun Liu},
   note      = {Under review},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2612.06318}
 }
 ```
