@@ -97,6 +97,19 @@ MODELS = {
         vae_dtype="float16",
         second_encoder=True,
     ),
+    "cogvideox": ModelPreset(
+        "THUDM/CogVideoX-2b",
+        "CogVideoXPipeline",
+        720,
+        480,
+        6.0,
+        frames=49,
+        fps=8,
+        negative_prompt="",
+        encoder_dtype="float16",
+        transformer_dtype="float16",
+        vae_dtype="float16",
+    ),
 }
 
 Embeddings = dict[str, Tensor | None]
@@ -360,6 +373,11 @@ def encode(pipe: DiffusionPipeline, settings: Settings, prompt: str) -> Embeddin
             **kwargs, max_sequence_length=512, do_classifier_free_guidance=False
         )
         return {"prompt_embeds": embeds.cpu()}
+    if settings.model == "cogvideox":
+        embeds, _ = pipe.encode_prompt(
+            **kwargs, max_sequence_length=226, do_classifier_free_guidance=False
+        )
+        return {"prompt_embeds": embeds.cpu()}
 
     embeds, pooled, mask = pipe.encode_prompt(**kwargs, max_sequence_length=256)
     return move_embeddings(
@@ -414,7 +432,13 @@ def diffuse(
         guidance_scale=preset.guidance,
         generator=generator,
         output_type="latent",
-        max_sequence_length=256 if settings.model == "hunyuan_video" else 512,
+        max_sequence_length=(
+            226
+            if settings.model == "cogvideox"
+            else 256
+            if settings.model == "hunyuan_video"
+            else 512
+        ),
     )
     if settings.frames is not None:
         kwargs["num_frames"] = settings.frames
@@ -437,6 +461,9 @@ def decode(pipe: DiffusionPipeline, settings: Settings, latent: Tensor):
         latent = pipe._unpack_latents(
             latent, settings.height, settings.width, pipe.vae_scale_factor
         )
+    if settings.model == "cogvideox":
+        # CogVideoX keeps latents as [B, F, C, H, W]; the VAE wants [B, C, F, H, W].
+        latent = latent.permute(0, 2, 1, 3, 4)
     if settings.model in ("qwen_image", "wan"):
         latent = latent.to(vae.dtype)
         mean = latent.new_tensor(config.latents_mean).view(1, -1, 1, 1, 1)

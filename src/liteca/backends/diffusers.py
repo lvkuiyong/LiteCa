@@ -32,16 +32,29 @@ class _DiffusersRun:
         )
         self.schedulers = (scheduler, *additional)
         self.advanced: set[int] = set()
+        # Schedulers without a native step_index (e.g. CogVideoXDDIMScheduler /
+        # CogVideoXDPMScheduler) are counted locally: one denoiser call per step.
+        self._fallback_step = 0
 
     def reset(self) -> None:
         self.advanced.clear()
+        self._fallback_step = 0
         self.region.reset()
 
     def step_index(self) -> int:
-        step = self.scheduler.step_index or 0
+        # The Scheduler protocol allows step_index to be None, and some
+        # schedulers (CogVideoX DDIM/DPM) do not expose the attribute at all.
+        # Fall back to counting denoiser calls: wrap_denoiser_forward calls
+        # this exactly once per forward, starting at step zero.
+        native = getattr(self.scheduler, "step_index", None)
+        if native is not None:
+            step = native or 0
+        else:
+            step = self._fallback_step
+            self._fallback_step += 1
         if any(
             len(scheduler.timesteps) != len(self.scheduler.timesteps)
-            or (scheduler.step_index or 0) != step
+            or (getattr(scheduler, "step_index", None) or 0) != step
             for scheduler in self.schedulers[1:]
         ):
             raise RuntimeError("LiteCa schedulers are out of sync")
@@ -86,7 +99,11 @@ class _DiffusersRun:
                     last = len(self.advanced) + 1 == len(self.schedulers)
                     prepared = self.region.prepare_step() if last else None
                     result = original_step(*args, **kwargs)
-                    if scheduler.step_index != self.region.expected_step + 1:
+                    native_index = getattr(scheduler, "step_index", None)
+                    if (
+                        native_index is not None
+                        and native_index != self.region.expected_step + 1
+                    ):
                         raise RuntimeError("scheduler must advance by one LiteCa step")
                     if prepared is None:
                         self.advanced.add(id(scheduler))
