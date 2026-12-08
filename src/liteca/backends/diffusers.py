@@ -32,26 +32,26 @@ class _DiffusersRun:
         )
         self.schedulers = (scheduler, *additional)
         self.advanced: set[int] = set()
-        # Schedulers without a native step_index (e.g. CogVideoXDDIMScheduler /
-        # CogVideoXDPMScheduler) are counted locally: one denoiser call per step.
-        self._fallback_step = 0
 
     def reset(self) -> None:
         self.advanced.clear()
-        self._fallback_step = 0
         self.region.reset()
 
     def step_index(self) -> int:
         # The Scheduler protocol allows step_index to be None, and some
         # schedulers (CogVideoX DDIM/DPM) do not expose the attribute at all.
-        # Fall back to counting denoiser calls: wrap_denoiser_forward calls
-        # this exactly once per forward, starting at step zero.
+        # Fall back to the number of completed LiteCa steps. NOTE: this must
+        # NOT count denoiser calls — pipelines such as Wan and Qwen call the
+        # denoiser twice per scheduler step (cond + uncond/neg), so a
+        # per-call counter makes the second call look like the next step and
+        # trips the wrapper's step check (IntegrationNotImplementedError on
+        # the first diffusion step). Single-call pipelines (FLUX, Hunyuan,
+        # CogVideoX) behave identically either way.
         native = getattr(self.scheduler, "step_index", None)
         if native is not None:
             step = native or 0
         else:
-            step = self._fallback_step
-            self._fallback_step += 1
+            step = self.region.expected_step
         if any(
             len(scheduler.timesteps) != len(self.scheduler.timesteps)
             or (getattr(scheduler, "step_index", None) or 0) != step
